@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./vajra.db
+      - CORS_ORIGINS=*
+      - LLM_PROVIDER=groq
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - LIVE_ALERT_INTERVAL=30
+    volumes:
+      - ./backend:/app
+      - vajra_data:/app/vajra.db
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload --log-level info
+    networks:
+      - vajra_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NEXT_PUBLIC_WS_URL=ws://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+    depends_on:
+      - backend
+    networks:
+      - vajra_net
+
+volumes:
+  vajra_data:
+
+networks:
+  vajra_net:
+    driver: bridge

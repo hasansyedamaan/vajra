@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+    border-radius: 9999px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .glass-heavy {
+    backdrop-filter: blur(24px) saturate(2);
+    -webkit-backdrop-filter: blur(24px) saturate(2);
+    background: rgba(255, 255, 255, 0.80);
+  }
+
+  .skeleton-line {
+    background: linear-gradient(90deg, #E2E8F0 25%, #F8FAFC 50%, #E2E8F0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* ── Skeleton shimmer ── */
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Ambient float ── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-4px) rotate(0.5deg); }
+  66% { transform: translateY(2px) rotate(-0.3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* ── Glow pulse ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(99, 102, 241, 0.15); }
+  50% { box-shadow: 0 0 18px rgba(99, 102, 241, 0.3); }
+}
+
+@keyframes glow-pulse-rose {
+  0%, 100% { box-shadow: 0 0 6px rgba(244, 63, 94, 0.1); }
+  50% { box-shadow: 0 0 16px rgba(244, 63, 94, 0.25); }
+}
+
+/* ── Breathe ── */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+/* ── Data stream ── */
+@keyframes data-stream {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(400%); opacity: 0; }
+}
+
+/* ── Grid flow ── */
+@keyframes grid-flow {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(20px); }
+}
+
+/* ── Shimmer sweep ── */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+/* ── Utility classes ── */
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-float-medium { animation: float-medium 8s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-glow-pulse-rose { animation: glow-pulse-rose 3s ease-in-out infinite; }
+.animate-breathe { animation: breathe 4s ease-in-out infinite; }
+.animate-data-stream { animation: data-stream 2.5s linear infinite; }
+.animate-grid-flow { animation: grid-flow 20s linear infinite; }
+.animate-shimmer-sweep { animation: shimmer-sweep 2.5s ease-in-out infinite; }
+
+.network-container {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+}
+
+/* ── Vajra Card ── */
+.vajra-card {
+  @apply bg-white border border-slate-200 rounded-2xl shadow-sm;
+}
+
+/* ── Threat Badges ── */
+.badge-critical {
+  @apply bg-rose-100 text-rose-900 border border-rose-200;
+}
+
+.badge-high {
+  @apply bg-rose-100 text-rose-900 border border-rose-200;
+}
+
+.badge-low {
+  @apply bg-emerald-100 text-emerald-900 border border-emerald-200;
+}
+
+.badge-neutral {
+  @apply bg-indigo-100 text-indigo-900 border border-indigo-200;
+}
+
+/* ── Primary Button ── */
+.btn-primary {
+  @apply bg-indigo-200 text-indigo-950 font-semibold shadow-sm hover:bg-indigo-300 transition-all duration-200;
+}
+
+.btn-secondary {
+  @apply bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all duration-200;
+}
+
+/* ── Input Field ── */
+.input-vajra {
+  @apply bg-white border-slate-300 focus:ring-4 focus:ring-indigo-50 focus:border-indigo-300 transition-all duration-200;
+}
