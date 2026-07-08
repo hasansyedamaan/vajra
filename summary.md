@@ -10,7 +10,7 @@
 
 1. [Big Picture — What Does Vajra Do?](#1-big-picture--what-does-vajra-do)
 2. [Who Uses Vajra?](#2-who-uses-vajra)
-3. [Project Structure — Files & Folders](#3-project-structure--files--folders)
+3. [Project Structure — Files &amp; Folders](#3-project-structure--files--folders)
 4. [The Frontend — What You See in the Browser](#4-the-frontend--what-you-see-in-the-browser)
 5. [The Backend — The Engine Under the Hood](#5-the-backend--the-engine-under-the-hood)
 6. [How Components Work (One by One)](#6-how-components-work-one-by-one)
@@ -74,11 +74,11 @@ flowchart TB
 
 ## 2. Who Uses Vajra?
 
-| Person | What They Do | Pages They Visit |
-|--------|-------------|------------------|
-| **Citizen** | Check if a call, message, or link is a scam. Chat with AI for help. | `/demo/citizen`, `/demo/llm-chat` |
-| **Police Officer / LEA** | Monitor fraud across India, see maps, track gangs, freeze accounts. | `/dashboard` |
-| **Developer** | Runs the backend + frontend servers, checks APIs. | All pages |
+| Person                         | What They Do                                                        | Pages They Visit                      |
+| ------------------------------ | ------------------------------------------------------------------- | ------------------------------------- |
+| **Citizen**              | Check if a call, message, or link is a scam. Chat with AI for help. | `/demo/citizen`, `/demo/llm-chat` |
+| **Police Officer / LEA** | Monitor fraud across India, see maps, track gangs, freeze accounts. | `/dashboard`                        |
+| **Developer**            | Runs the backend + frontend servers, checks APIs.                   | All pages                             |
 
 ---
 
@@ -148,24 +148,24 @@ flowchart LR
 
 ### 4.2 All Components — Quick Reference
 
-| # | Component | What It Does |
-|---|-----------|-------------|
-| 1 | **AnimatedBackground** | Draws floating particles on canvas — the page background |
-| 2 | **Sidebar** | Navigation menu on the left side — links to all pages |
-| 3 | **KPICard** | Shows a big number that counts up (e.g., "₹4.2 Cr saved") |
-| 4 | **ThreatTicker** | A scrolling list of live fraud alerts (12 scenarios on loop) |
-| 5 | **PredictiveGeoMap** | India map with colored heat blobs showing where fraud is projected to spike |
-| 6 | **PredictiveHeatmap** | State-by-state choropleth map (darker = more fraud) |
-| 7 | **RegionalRiskChart** | Line chart showing fraud trends over months for 6 states |
-| 8 | **NetworkGraph** | Spider-web diagram showing fraud rings, bank accounts, phones connected together |
-| 9 | **LiveAlertFeed** | Real-time alert cards that pop in via WebSocket |
-| 10 | **LivePaymentTracer** | Enter a UTR number to trace where a payment went |
-| 11 | **CallSimulator** | Practice call with 5 scam scenarios — the "scammer" talks to you |
-| 12 | **AcousticThreatScanner** | Records your microphone, analyzes if voice is real or AI/deepfake |
-| 13 | **InterrogationCoPilot** | Shows legal questions to stall a scammer and collect evidence |
-| 14 | **LinkAPKSandbox** | Paste a URL or .apk filename to check if it's malicious |
-| 15 | **CitizenShieldChat** | Chat with AI about scams (digital arrest, counterfeit currency, etc.) |
-| 16 | **SlideOutPanel** | A slide-out drawer showing fraud ring details and "Freeze Account" button |
+| #  | Component                       | What It Does                                                                     |
+| -- | ------------------------------- | -------------------------------------------------------------------------------- |
+| 1  | **AnimatedBackground**    | Draws floating particles on canvas — the page background                        |
+| 2  | **Sidebar**               | Navigation menu on the left side — links to all pages                           |
+| 3  | **KPICard**               | Shows a big number that counts up (e.g., "₹4.2 Cr saved")                       |
+| 4  | **ThreatTicker**          | A scrolling list of live fraud alerts (12 scenarios on loop)                     |
+| 5  | **PredictiveGeoMap**      | India map with colored heat blobs showing where fraud is projected to spike      |
+| 6  | **PredictiveHeatmap**     | State-by-state choropleth map (darker = more fraud)                              |
+| 7  | **RegionalRiskChart**     | Line chart showing fraud trends over months for 6 states                         |
+| 8  | **NetworkGraph**          | Spider-web diagram showing fraud rings, bank accounts, phones connected together |
+| 9  | **LiveAlertFeed**         | Real-time alert cards that pop in via WebSocket                                  |
+| 10 | **LivePaymentTracer**     | Enter a UTR number to trace where a payment went                                 |
+| 11 | **CallSimulator**         | Practice call with 5 scam scenarios — the "scammer" talks to you                |
+| 12 | **AcousticThreatScanner** | Records your microphone, analyzes if voice is real or AI/deepfake                |
+| 13 | **InterrogationCoPilot**  | Shows legal questions to stall a scammer and collect evidence                    |
+| 14 | **LinkAPKSandbox**        | Paste a URL or .apk filename to check if it's malicious                          |
+| 15 | **CitizenShieldChat**     | Chat with AI about scams (digital arrest, counterfeit currency, etc.)            |
+| 16 | **SlideOutPanel**         | A slide-out drawer showing fraud ring details and "Freeze Account" button        |
 
 ---
 
@@ -190,20 +190,20 @@ flowchart TD
 
 ### 5.2 Technology Stack
 
-| Part | Technology | What It Does |
-|------|-----------|-------------|
-| Web framework | **FastAPI** (Python) | Handles all HTTP requests and WebSocket connections |
-| Database | **SQLite** (file: `vajra.db`) | Stores fraud rings, scam reports, bank accounts, phone numbers |
-| ML model | **TF-IDF + Logistic Regression** | Takes text, returns "is this a scam?" with confidence score |
-| AI chat | **Gemini 2.5 Flash** (primary) | Smart conversation about scams |
-| AI fallback | **Mistral Large** (backup) | If Gemini fails, Mistral handles the chat |
-| AI last resort | **Pre-cached static advisories** | If both fail, returns a pre-written safety guide |
-| Mock bank API | **FastAPI (port 8001)** | Simulates a bank's UTR lookup system for demos |
-| Frontend | **Next.js 16 + React 18** | The website framework |
-| Styling | **Tailwind CSS** | Makes the UI look good |
-| Animations | **Framer Motion** | Smooth transitions, hover effects, loading animations |
-| Charts | **Recharts + react-simple-maps** | Line charts, India map visualizations |
-| Icons | **Lucide React** | Small icons (shield, alert, mic, etc.) |
+| Part           | Technology                             | What It Does                                                   |
+| -------------- | -------------------------------------- | -------------------------------------------------------------- |
+| Web framework  | **FastAPI** (Python)             | Handles all HTTP requests and WebSocket connections            |
+| Database       | **SQLite** (file: `vajra.db`)  | Stores fraud rings, scam reports, bank accounts, phone numbers |
+| ML model       | **TF-IDF + Logistic Regression** | Takes text, returns "is this a scam?" with confidence score    |
+| AI chat        | **Gemini 2.5 Flash** (primary)   | Smart conversation about scams                                 |
+| AI fallback    | **Mistral Large** (backup)       | If Gemini fails, Mistral handles the chat                      |
+| AI last resort | **Pre-cached static advisories** | If both fail, returns a pre-written safety guide               |
+| Mock bank API  | **FastAPI (port 8001)**          | Simulates a bank's UTR lookup system for demos                 |
+| Frontend       | **Next.js 16 + React 18**        | The website framework                                          |
+| Styling        | **Tailwind CSS**                 | Makes the UI look good                                         |
+| Animations     | **Framer Motion**                | Smooth transitions, hover effects, loading animations          |
+| Charts         | **Recharts + react-simple-maps** | Line charts, India map visualizations                          |
+| Icons          | **Lucide React**                 | Small icons (shield, alert, mic, etc.)                         |
 
 ---
 
@@ -218,15 +218,16 @@ flowchart TD
 ### 6.2 📊 Dashboard — LEA Command Center (`/dashboard`)
 
 **Layout:**
+
 ```
-┌─────────────────────────────────────────────────┐
+┌────────────────────────────────────────────────┐
 │ KPICard  │ KPICard  │ KPICard  │ KPICard       │  ← 4 big stats
 │ ₹4.2 Cr  │ 12       │ ₹1,776   │ 847           │
 │ saved    │ rings    │ Crore    │ notes caught  │
 ├──────────┴──────────┴──────────┴───────────────┤
-│ Predictive Geo Map (India)   │ Threat Ticker    │
-│                              │ (scrolling       │
-│                              │  alerts)         │
+│ Predictive Geo Map (India)   │ Threat Ticker   │
+│                              │ (scrolling      │
+│                              │  alerts)        │
 ├──────────────────────────────┴─────────────────┤
 │ Regional Risk Chart (line chart, 6 states)     │
 ├────────────────────────────────────────────────┤
@@ -237,6 +238,7 @@ flowchart TD
 ```
 
 **Data:**
+
 - KPIs come from `GET /api/v1/lea/dashboard-stats` (queries SQLite)
 - Geo map from `GET /api/v1/predictive-trends` (hardcoded NCRB data)
 - Live alerts via `WebSocket /ws/alerts` (server pushes every 30 sec)
@@ -553,22 +555,22 @@ flowchart TB
 
 ### 8.2 Where Each Component Gets Its Data
 
-| Component | Data Source | How |
-|-----------|------------|-----|
-| KPICard | `GET /api/v1/lea/dashboard-stats` | HTTP fetch on page load |
-| PredictiveGeoMap | `GET /api/v1/predictive-trends` | HTTP fetch on page load |
-| PredictiveHeatmap | Hardcoded 30-state data in component | No backend call |
-| RegionalRiskChart | Hardcoded monthly projection data | No backend call |
-| NetworkGraph | `GET /api/v1/lea/graph-data` | HTTP fetch on page load |
-| ThreatTicker | 12 pre-defined scenarios in component | No backend call |
-| LiveAlertFeed | `WebSocket /ws/alerts` | Persistent connection |
-| LivePaymentTracer | `POST /api/v1/trace-payment` (port 8001) | HTTP call on submit |
-| CallSimulator | 5 pre-written scripts in component | No backend call |
-| AcousticThreatScanner | Web Audio API + simulated analysis | All in browser |
-| InterrogationCoPilot | 4-stage script in component | No backend call |
-| LinkAPKSandbox | `POST /api/v1/sandbox/analyze` | HTTP call on submit |
-| CitizenShieldChat | `POST /api/v1/llm/chat` (SSE stream) | HTTP streaming on send |
-| SlideOutPanel | From NetworkGraph click data | Passed via React state |
+| Component             | Data Source                                | How                     |
+| --------------------- | ------------------------------------------ | ----------------------- |
+| KPICard               | `GET /api/v1/lea/dashboard-stats`        | HTTP fetch on page load |
+| PredictiveGeoMap      | `GET /api/v1/predictive-trends`          | HTTP fetch on page load |
+| PredictiveHeatmap     | Hardcoded 30-state data in component       | No backend call         |
+| RegionalRiskChart     | Hardcoded monthly projection data          | No backend call         |
+| NetworkGraph          | `GET /api/v1/lea/graph-data`             | HTTP fetch on page load |
+| ThreatTicker          | 12 pre-defined scenarios in component      | No backend call         |
+| LiveAlertFeed         | `WebSocket /ws/alerts`                   | Persistent connection   |
+| LivePaymentTracer     | `POST /api/v1/trace-payment` (port 8001) | HTTP call on submit     |
+| CallSimulator         | 5 pre-written scripts in component         | No backend call         |
+| AcousticThreatScanner | Web Audio API + simulated analysis         | All in browser          |
+| InterrogationCoPilot  | 4-stage script in component                | No backend call         |
+| LinkAPKSandbox        | `POST /api/v1/sandbox/analyze`           | HTTP call on submit     |
+| CitizenShieldChat     | `POST /api/v1/llm/chat` (SSE stream)     | HTTP streaming on send  |
+| SlideOutPanel         | From NetworkGraph click data               | Passed via React state  |
 
 ---
 
@@ -576,27 +578,27 @@ flowchart TB
 
 ### 9.1 Backend (port 8000)
 
-| # | Method | Path | What It Does | Data It Returns |
-|---|--------|------|-------------|-----------------|
-| 1 | GET | `/` | Welcome page with all endpoint links | JSON with service info |
-| 2 | GET | `/health` | Server health check | `{status: "healthy", timestamp}` |
-| 3 | WS | `/ws/alerts` | Real-time alert feed | Streaming JSON alerts every 30s |
-| 4 | POST | `/api/v1/citizen/analyze-audio-transcript` | Takes text → predicts if it's a scam | `{is_scam, confidence, keywords, scam_type}` |
-| 5 | POST | `/api/v1/citizen/analyze-currency` | Takes image → checks if currency is fake | `{is_counterfeit, confidence, anomalies}` |
-| 6 | GET | `/api/v1/lea/dashboard-stats` | Returns 6 KPI numbers for dashboard | `{total_threats, active_rings, money_saved, ...}` |
-| 7 | GET | `/api/v1/lea/graph-data` | Returns fraud ring connections for network graph | `{nodes[], edges[]}` |
-| 8 | POST | `/api/v1/lea/freeze-account` | Freezes a mule bank account by UPI ID | `{success, message, status}` |
-| 9 | POST | `/api/v1/live-trace` | Looks up IFSC code → returns bank branch details | `{bank, branch, address, city, ifsc}` |
-| 10 | GET | `/api/v1/llm/health` | Checks if AI providers (Gemini/Mistral) are online | `{google: "ok", mistral: "error"}` |
-| 11 | POST | `/api/v1/llm/chat` | Sends message → streams AI reply (like ChatGPT) | SSE stream of text tokens |
-| 12 | POST | `/api/v1/sandbox/analyze` | Analyzes URL or APK for safety | `{trust_score, risk_level, findings[]}` |
-| 13 | GET | `/api/v1/predictive-trends` | Returns 6-state fraud trend data | `{states[], trends[]}` |
+| #  | Method | Path                                         | What It Does                                       | Data It Returns                                     |
+| -- | ------ | -------------------------------------------- | -------------------------------------------------- | --------------------------------------------------- |
+| 1  | GET    | `/`                                        | Welcome page with all endpoint links               | JSON with service info                              |
+| 2  | GET    | `/health`                                  | Server health check                                | `{status: "healthy", timestamp}`                  |
+| 3  | WS     | `/ws/alerts`                               | Real-time alert feed                               | Streaming JSON alerts every 30s                     |
+| 4  | POST   | `/api/v1/citizen/analyze-audio-transcript` | Takes text → predicts if it's a scam              | `{is_scam, confidence, keywords, scam_type}`      |
+| 5  | POST   | `/api/v1/citizen/analyze-currency`         | Takes image → checks if currency is fake          | `{is_counterfeit, confidence, anomalies}`         |
+| 6  | GET    | `/api/v1/lea/dashboard-stats`              | Returns 6 KPI numbers for dashboard                | `{total_threats, active_rings, money_saved, ...}` |
+| 7  | GET    | `/api/v1/lea/graph-data`                   | Returns fraud ring connections for network graph   | `{nodes[], edges[]}`                              |
+| 8  | POST   | `/api/v1/lea/freeze-account`               | Freezes a mule bank account by UPI ID              | `{success, message, status}`                      |
+| 9  | POST   | `/api/v1/live-trace`                       | Looks up IFSC code → returns bank branch details  | `{bank, branch, address, city, ifsc}`             |
+| 10 | GET    | `/api/v1/llm/health`                       | Checks if AI providers (Gemini/Mistral) are online | `{google: "ok", mistral: "error"}`                |
+| 11 | POST   | `/api/v1/llm/chat`                         | Sends message → streams AI reply (like ChatGPT)   | SSE stream of text tokens                           |
+| 12 | POST   | `/api/v1/sandbox/analyze`                  | Analyzes URL or APK for safety                     | `{trust_score, risk_level, findings[]}`           |
+| 13 | GET    | `/api/v1/predictive-trends`                | Returns 6-state fraud trend data                   | `{states[], trends[]}`                            |
 
 ### 9.2 Mock Bank API (port 8001)
 
-| # | Method | Path | What It Does |
-|---|--------|------|-------------|
-| 14 | POST | `/api/v1/trace-payment` | Looks up a UTR number → returns bank + risk info |
+| #  | Method | Path                      | What It Does                                      |
+| -- | ------ | ------------------------- | ------------------------------------------------- |
+| 14 | POST   | `/api/v1/trace-payment` | Looks up a UTR number → returns bank + risk info |
 
 ---
 
@@ -785,24 +787,24 @@ flowchart TB
 
 ## Key Terms — Simple Definitions
 
-| Term | Meaning |
-|------|---------|
-| **UTR** | Unique Transaction Reference — a 12-digit number that identifies a bank payment |
-| **UPI** | Unified Payments Interface — India's instant payment system (GPay, PhonePe, Paytm) |
-| **IFSC** | Indian Financial System Code — identifies a bank branch (e.g., SBIN0001234) |
-| **FICN** | Fake Indian Currency Notes — counterfeit money |
-| **Digital Arrest** | A scam where someone pretends to be police and says you'll be arrested unless you pay |
-| **NCRB** | National Crime Records Bureau — India's official crime statistics agency |
-| **LEA** | Law Enforcement Agency — police, cyber crime cell, etc. |
-| **SSE** | Server-Sent Events — a way for the server to stream data to the browser in real time |
-| **WebSocket** | A two-way live connection between browser and server |
-| **TF-IDF** | A technique that measures how important words are in a text — used by the ML model |
-| **Logistic Regression** | A simple AI that predicts "yes" or "no" (e.g., "is this a scam?") |
-| **Sandbox** | A safe environment to test suspicious files without risking your computer |
-| **Mule Account** | A bank account used by criminals to receive stolen money |
+| Term                          | Meaning                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| **UTR**                 | Unique Transaction Reference — a 12-digit number that identifies a bank payment      |
+| **UPI**                 | Unified Payments Interface — India's instant payment system (GPay, PhonePe, Paytm)   |
+| **IFSC**                | Indian Financial System Code — identifies a bank branch (e.g., SBIN0001234)          |
+| **FICN**                | Fake Indian Currency Notes — counterfeit money                                       |
+| **Digital Arrest**      | A scam where someone pretends to be police and says you'll be arrested unless you pay |
+| **NCRB**                | National Crime Records Bureau — India's official crime statistics agency             |
+| **LEA**                 | Law Enforcement Agency — police, cyber crime cell, etc.                              |
+| **SSE**                 | Server-Sent Events — a way for the server to stream data to the browser in real time |
+| **WebSocket**           | A two-way live connection between browser and server                                  |
+| **TF-IDF**              | A technique that measures how important words are in a text — used by the ML model   |
+| **Logistic Regression** | A simple AI that predicts "yes" or "no" (e.g., "is this a scam?")                     |
+| **Sandbox**             | A safe environment to test suspicious files without risking your computer             |
+| **Mule Account**        | A bank account used by criminals to receive stolen money                              |
 
 ---
 
-> **Project Vajra** — AI-Powered Digital Public Safety & Predictive Threat Neutralization Platform
+> **Project Vajra:** AI-Powered Digital Public Safety & Predictive Threat Neutralization Platform
 >
 > Built with ❤️ for the safety of every citizen.
