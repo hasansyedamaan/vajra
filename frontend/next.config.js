@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: ['10.65.242.5'],
+  allowedDevOrigins: ['10.65.242.5', '192.168.1.6'],
   async rewrites() {
     return [
       {
